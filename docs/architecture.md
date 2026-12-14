@@ -9,17 +9,11 @@ client libraries connect to the API over HTTP.
 ## The map
 
 ```
-            community schemes, your own content,
-                 licensed EzClassify content
-                              |
-                  authored and signed in Studio
-                              |
-                              v
-                     signed .ezb bundles
-                              |
-                     verified on install
-                              |
-                              v
+    Standalone                             Studio-managed
+    Community and customer YAML or JSON     Approved signed
+    Signed .ezb for reserved content        generation
+                   |                            |
+                   v                            v
   +-------------------------------------------------------+
   |    EzClassify runtime: the engine runs in each one    |
   |                                                       |
@@ -101,10 +95,14 @@ Studio signs content into bundles a runtime can load, including in a
 disconnected environment. Studio's `/api/v1` is its own management API; it is not
 the wire contract clients call.
 
-The runtime does not need Studio to operate. Production content arrives as
-signed `.ezb` bundles, and the runtime authenticates each one when it is
-installed. A bundle that fails verification is refused, and the content already
-installed keeps serving.
+A standalone runtime reads a local content folder without Studio. You can
+use plain YAML or JSON for community schemes and your own documents. IDs
+beginning with `ezclassify-` require content signed by EzClassify. The runtime
+verifies signed `.ezb` bundles before loading them.
+
+A Studio-managed runtime takes its content and identity policy from an
+approved signed generation. It keeps serving the last verified generation
+if a replacement fails verification.
 
 ## Disconnected and air-gapped sites
 
@@ -112,8 +110,10 @@ A running deployment keeps serving from verified local state when Studio, the
 network, or the licensing service is unavailable. Installed content is
 immutable, and an alias such as `latest` keeps its last-known-good resolution
 until a newer verified version is installed. The license is read locally from
-`EZCLASSIFY_LICENSE_LOCATION`. An expired license raises warnings and audit
-records. It does not stop the service.
+`EZCLASSIFY_LICENSE_LOCATION`. Production and nonproduction licenses raise warnings and audit
+records on expiry while service continues. An expired evaluation license stops
+the runtime. A build released after the license’s `maintenanceThrough` date
+cannot start.
 
 A new replica with no usable local state stays unready until it can establish
 one. Air-gapped sites receive a release kit with image archives and chart
@@ -162,5 +162,5 @@ credentials. The
 [conformance server guide](https://github.com/ezclassify/contracts/tree/main/packages/conformance-server#testing-an-application-integration)
 lists the requests the scenario covers.
 
-The EzClassify website separately embeds the engine for its interactive
-demonstrations, which run in the browser.
+The website runs embedded demonstrations in the browser. The Playground
+sends drafts and test inputs to a hosted runtime for preview.

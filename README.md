@@ -67,17 +67,21 @@ The clients use the same REST contract and are tested against a shared
 conformance corpus. Policy evaluation stays in the licensed runtime.
 Applications can also call the HTTP API directly.
 
-## Commercial applications
+## Commercial software
 
-| Application | Purpose |
+One EzClassify Enterprise License covers Studio and the applications named
+in your Order. Use the same signed License File across the following products.
+
+| Product | Purpose |
 | --- | --- |
-| **REST API** | Marking and access operations for application integrations |
-| **MCP server** | Runtime operations exposed to AI agents through the Model Context Protocol |
-| **Studio** | Authoring and lifecycle management for schemes, guides, access policies, and Contexts; signed content delivery to runtimes |
+| **EzClassify Studio** | Author and publish schemes, guides, access policies and Contexts |
+| **EzClassify for Applications** | Create and validate markings, roll up documents and check access through the REST API |
+| **EzClassify for AI** | Give AI assistants access to the same rules through MCP |
+| **EzClassify for Databases** | Evaluate markings and access in PostgreSQL, Oracle and SQL Server |
 
-Deploy on your infrastructure, in a cloud environment, or in a disconnected
-network. EzClassify also maintains licensed CAPCO and CUI scheme content.
-Production use is licensed per named production system.
+Deploy on your infrastructure, in the cloud or on a disconnected network.
+The Order specifies any licensed content, including maintained CAPCO and CUI
+schemes, and integrations.
 
 For pricing, an evaluation, or deployment guidance, contact
 [sales@ezclassify.com](mailto:sales@ezclassify.com). Customers who cannot post
